@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>심로로 링크</title>
+    <meta name="description" content="케로로 굿즈 출시 소식부터 택배깡까지, 심로로(@463simroro)의 링크 모음" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 로고 폰트: '심로로' 세 글자만 받아와서 아주 가벼움 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gugi&text=%EC%8B%AC%EB%A1%9C%EB%A1%9C&display=swap" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --outer: #dcebc4;
+        --bg: #f4fae8;
+        --ink: #14161a;
+        --sub: #5d7a4f;
+        --green: #2f7a2a;
+        --melon: #b6df7c;
+        --melon-ink: #1f5a1c;
+        --card: #ffffff;
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--outer);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+
+      .page {
+        max-width: 480px;
+        margin: 0 auto;
+        background: var(--bg);
+        min-height: 100dvh;
+        box-shadow: 0 0 40px rgba(47, 90, 30, .12);
+      }
+      @media (min-width: 560px) {
+        .page { margin-top: 28px; border-radius: 36px 36px 0 0; overflow: clip; min-height: calc(100dvh - 28px); }
+      }
+
+      /* ---------- 상단 로고 ---------- */
+      .hero {
+        background: var(--melon);
+        text-align: center;
+        padding: 84px 24px 112px;
+        position: relative;
+      }
+      .hero::after {
+        content: "";
+        position: absolute; left: 0; right: 0; bottom: 0; height: 88px;
+        background: linear-gradient(to bottom, rgba(182,223,124,0), var(--bg));
+        pointer-events: none;
+      }
+      .wordmark {
+        font-family: "Gugi", "Pretendard Variable", sans-serif;
+        font-weight: 400;
+        font-size: clamp(64px, 20vw, 92px);
+        line-height: 1;
+        letter-spacing: .02em;
+        color: var(--melon-ink);
+      }
+
+      /* ---------- 소개 ---------- */
+      .profile { text-align: center; padding: 0 24px; margin-top: -34px; position: relative; z-index: 1; }
+      .handle-top { font-size: 15px; font-weight: 700; color: var(--sub); letter-spacing: .02em; }
+      .bio { margin-top: 10px; font-size: 15px; color: #2c3a26; }
+      .bio p + p { margin-top: 2px; }
+      .socials { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+      .socials a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; }
+      .socials a:active { background: #e3f0cf; }
+      .socials svg { width: 27px; height: 27px; }
+
+      /* ---------- 링크 ---------- */
+      .links { padding: 24px 20px 8px; display: flex; flex-direction: column; gap: 14px; }
+      .link-btn {
+        display: block; text-align: center;
+        background: var(--card); border-radius: 14px;
+        padding: 17px 18px 15px; min-height: 56px;
+        box-shadow: 0 3px 14px rgba(20,22,26,.07);
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .link-btn:active { transform: scale(.985); }
+      @media (hover: hover) { .link-btn:hover { box-shadow: 0 6px 20px rgba(20,22,26,.12); } }
+      .link-btn .t { display: block; font-size: 16px; font-weight: 700; }
+      .link-btn .d { display: block; margin-top: 3px; font-size: 13px; color: var(--sub); font-weight: 500; }
+      .link-btn.hot { background: var(--green); color: #fff; }
+      .link-btn.hot .d { color: rgba(255,255,255,.85); }
+
+      /* ---------- 게시물 링크 모음 ---------- */
+      .groups { padding: 34px 20px 8px; display: flex; flex-direction: column; gap: 14px; }
+      .groups-head { text-align: center; padding: 0 8px 4px; }
+      .groups-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+      .groups-head p { margin-top: 5px; font-size: 13.5px; color: var(--sub); font-weight: 500; }
+      .group {
+        background: var(--card); border-radius: 16px;
+        padding: 4px 18px 8px;
+        box-shadow: 0 3px 14px rgba(20,22,26,.07);
+      }
+      .group h3 {
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px;
+        padding: 14px 0 8px;
+        font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+      }
+      .group h3 .sub { font-size: 12.5px; font-weight: 600; color: var(--sub); }
+      .group a {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 11px 2px; min-height: 44px;
+        border-top: 1px solid #edf3e0;
+        font-size: 14.5px; font-weight: 600; color: #2c3a26;
+        border-radius: 6px;
+      }
+      .group a:active { background: #f0f7e2; }
+      .group a .arrow { flex: none; font-size: 13px; font-weight: 700; color: var(--green); }
+      .group a:focus-visible, .link-btn:focus-visible, .socials a:focus-visible, .email:focus-visible {
+        outline: 2px solid var(--green); outline-offset: 2px;
+      }
+
+      /* ---------- 문의 ---------- */
+      .contact {
+        text-align: center;
+        padding: 40px 24px calc(48px + env(safe-area-inset-bottom, 0px));
+      }
+      .contact h2 { font-size: 16px; font-weight: 700; }
+      .contact p { margin-top: 6px; font-size: 14px; color: var(--sub); }
+      .email {
+        display: inline-block; margin-top: 10px; padding: 6px 4px;
+        font-size: 14.5px; color: var(--green); text-decoration: underline; text-underline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .link-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1 class="wordmark">심로로</h1>
+      </header>
+
+      <section class="profile">
+        <p class="handle-top">@463simroro</p>
+        <div class="bio">
+          <p>케로로 굿즈 출시 소식부터 택배깡까지</p>
+          <p>덕질템 사기 전에 여기서 먼저 보고 가요</p>
+        </div>
+        <nav class="socials" aria-label="소셜 링크">
+          <a href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener" aria-label="인스타그램 @463simroro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=463simroro@gmail.com" target="_blank" rel="noopener" aria-label="메일 보내기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+        </nav>
+      </section>
+
+      <section class="links" aria-label="링크">
+        <a class="link-btn hot" href="https://nadoha.github.io/keroro_rancha/" target="_blank" rel="noopener">
+          <span class="t">케로로 운명 테스트</span>
+          <span class="d">내 운명의 케로로 캐릭터는 누구일까</span>
+        </a>
+        <a class="link-btn" href="https://keroro-quiz.vercel.app" target="_blank" rel="noopener">
+          <span class="t">내 케로로 덕질력은?</span>
+          <span class="d">10문제로 알아보는 케로로 지식 퀴즈</span>
+        </a>
+        <a class="link-btn" href="https://influencers.coupang.com/s/02_463" target="_blank" rel="noopener">
+          <span class="t">영상 속 제품 혹은 추천 제품</span>
+          <span class="d">쿠팡에서 제품 보기</span>
+        </a>
+      </section>
+
+      <section class="groups" aria-label="게시물 링크 모음">
+        <div class="groups-head">
+          <h2>게시물 링크 모음</h2>
+          <p>댓글로 받았던 링크, 여기서도 바로 열 수 있어요</p>
+        </div>
+
+        <div class="group">
+          <h3>생일 게임</h3>
+          <a href="https://kerohacha.com" target="_blank" rel="noopener">공식 사이트 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://store-jp.nintendo.com/item/software/D70010000135654" target="_blank" rel="noopener">스위치 스토어 (일본) <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://store.steampowered.com/app/4855410/_TV/" target="_blank" rel="noopener">스팀 스토어 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://store.steampowered.com/app/4923880/_TV/" target="_blank" rel="noopener">스팀 체험판 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>시마무라</h3>
+          <a href="https://www.shop-shimamura.com/" target="_blank" rel="noopener">온라인 스토어 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>치비누이</h3>
+          <a href="https://search.p-bandai.jp/?C1&amp;C2&amp;C3&amp;C4&amp;C5=30,AA&amp;C6&amp;C7&amp;C8&amp;c=60&amp;exact_dictionary_list&amp;op_cate&amp;op_ckana&amp;op_cname&amp;op_sf=0&amp;p&amp;page=1&amp;q=ケロロ軍曹&amp;q2=ケロロ軍曹&amp;search_on_flg=1&amp;select_sc&amp;sort=0" target="_blank" rel="noopener">P-Bandai 케로로 굿즈 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.tenso.com/" target="_blank" rel="noopener">Tenso <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://buyee.jp/" target="_blank" rel="noopener">Buyee <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>인형모자 <span class="sub">피복미니</span></h3>
+          <a href="https://bsp-prize.jp/item/2866574/" target="_blank" rel="noopener">반프레스토 공식 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://charagoo.jp/prize/item/9d59d60e0acb/#shops" target="_blank" rel="noopener">취급 매장 찾기 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>도로로로보</h3>
+          <a href="https://hobby.dengeki.com/news/3255327/" target="_blank" rel="noopener">전격 하비 기사 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="http://itempage3.auction.co.kr/DetailView.aspx?itemno=F703165054" target="_blank" rel="noopener">옥션 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>트레이구미</h3>
+          <a href="https://www.family.co.jp/content/dam/family/goods/31_tenpolist/20261207_4794004.pdf" target="_blank" rel="noopener">패밀리마트 취급 매장 찾기 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://sazo.kr/detail/upp/1c0e0d7037a08a5105c6b46caf6e91924cf11e07" target="_blank" rel="noopener">사조 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.amiami.jp/top/detail/detail?gcode=GOODS-04858299" target="_blank" rel="noopener">아미아미 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>모아 <span class="sub">30MP 모아 &amp; 케로로</span></h3>
+          <a href="https://www.toy-people.com/jp/?p=117521" target="_blank" rel="noopener">toy-people 일본어 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.toy-people.com/en/?p=117521" target="_blank" rel="noopener">toy-people 영어 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://p-bandai.jp/" target="_blank" rel="noopener">프리미엄 반다이 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>한별 <span class="sub">30MP 파워드 나츠미 &amp; 기로로</span></h3>
+          <a href="https://hobby.watch.impress.co.jp/docs/news/2158478.html" target="_blank" rel="noopener">HOBBY Watch 기사 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.toy-people.com/jp/?p=117079" target="_blank" rel="noopener">toy-people <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://bandai-hobby.net/" target="_blank" rel="noopener">반다이 하비 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>기로로 <span class="sub">HG 기로로로보</span></h3>
+          <a href="https://hobby.dengeki.com/news/3247493/" target="_blank" rel="noopener">전격 호비 기사 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://hobby.watch.impress.co.jp/docs/news/2112371.html" target="_blank" rel="noopener">HOBBY Watch 기사 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/p/DgHsM-WmOW7/" target="_blank" rel="noopener">반다이 하비 인스타 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>팝업스토어</h3>
+          <a href="https://collabo-cafe.com/events/collabo/keroro-fuwamelody-popup-store-2026/" target="_blank" rel="noopener">안내 기사 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://anicloset.shop" target="_blank" rel="noopener">ANICLOSET 온라인스토어 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://anicloset.com" target="_blank" rel="noopener">공식 사이트 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>아노 콜라보</h3>
+          <a href="https://store.kerorofc.com/" target="_blank" rel="noopener">스토어 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://gueststore.kerorofc.com/products/lamd84915" target="_blank" rel="noopener">티셔츠 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://gueststore.kerorofc.com/products/lamd84918" target="_blank" rel="noopener">아크릴 스탠드 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://gueststore.kerorofc.com/products/lamd84919" target="_blank" rel="noopener">스티커 세트 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="group">
+          <h3>11월 신상</h3>
+          <a href="https://toyokeizai.net/ud/pressrelease/6ae8f37a12621724de000005" target="_blank" rel="noopener">팔루드 니트 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://munyugurumi.jp/s/P6zabf" target="_blank" rel="noopener">무뉴구루미 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://shop.yujin-llc.co.jp/releases?type=prize&amp;sort=hot&amp;lang=ko" target="_blank" rel="noopener">반프레스토 피규어 <span class="arrow" aria-hidden="true">↗</span></a>
+          <a href="https://collabo-cafe.com/en/events/collabo/keroro-chara-pop-store-akihabara-2026/" target="_blank" rel="noopener">팝업스토어 투어 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <footer class="contact">
+        <h2>제보·광고·협업</h2>
+        <p>메일로 편하게 보내주세요</p>
+        <a class="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=463simroro@gmail.com" target="_blank" rel="noopener">463simroro@gmail.com</a>
+      </footer>
+    </main>
+  </body>
+</html>
